@@ -101,7 +101,7 @@ You keep your own small flake, which pulls in gentleOS as an input. These steps 
 7. **Build your desktop.** At the login screen, press `Ctrl + Alt + F2` for a text login with your usual password. If you need Wi-Fi, connect with `nmtui`. `-b backup` keeps any existing dotfiles with a `.backup` suffix. Warnings about untrusted flake configuration here are harmless, because your new system already has the Hyprland cache.
    ```bash
    cd ~/nix-config
-   nix run home-manager/release-26.05 -- switch -b backup --flake .#YOUR_USERNAME
+   nix run home-manager/release-26.11 -- switch -b backup --flake .#YOUR_USERNAME
    reboot
    ```
 

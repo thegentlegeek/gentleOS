@@ -12,8 +12,8 @@
     audio.enable= true;
     alsa.enable = true;
     alsa.support32Bit = lib.mkDefault true;
+    # No global JACK emulation (deprecated in 26.11); run JACK-only apps with pw-jack from pipewire.jack.
     pulse.enable = true;
-    jack.enable = lib.mkDefault true;
     wireplumber.enable = true;
 
     # Make a newly connected output (a Bluetooth speaker, a USB headset) the

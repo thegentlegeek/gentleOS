@@ -5,7 +5,7 @@
     inherit username;
     homeDirectory = "/home/${username}";
     # The same as system.stateVersion in host.nix, then leave it alone.
-    stateVersion = "26.05";
+    stateVersion = "26.11";
     packages = [ ]; # your apps, for example [ pkgs.vlc ]
   };
 

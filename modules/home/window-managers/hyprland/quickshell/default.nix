@@ -47,7 +47,7 @@ let
   nerdFontsVersion = lib.head (lib.splitString "+" pkgs.nerd-fonts.jetbrains-mono.version);
   glyphNames = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v${nerdFontsVersion}/glyphnames.json";
-    hash = "sha256-4tENI/W/8L1vBnbpsB2XifzcZW3ntJiilVwncW6kQ5w=";
+    hash = "sha256-CELhoPai49j6f9IrWqtP+Th4JpyMLJFVswfwAOrqD5Q="; # changes with nixpkgs' nerd-fonts version
   };
   cldr = "${pkgs.cldr-annotations}/share/unicode/cldr/common";
   emojiData = pkgs.runCommandLocal "gentle-emoji.json" { nativeBuildInputs = [ pkgs.python3 ]; } ''

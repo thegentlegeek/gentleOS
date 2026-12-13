@@ -63,7 +63,7 @@
     programs.tmux.keyMode = "emacs";
     programs.neovim.defaultEditor = false;
     programs.thunar.enable = false;
-    services.pipewire.jack.enable = false;
+    services.pipewire.alsa.support32Bit = false;
     environment.shellAliases.ll = "ls -l";
   };
 }

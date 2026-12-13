@@ -16,5 +16,5 @@
   gentleOS.themeFile = ./theme.json;
 
   # Copy this from /etc/nixos/configuration.nix, then leave it alone.
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

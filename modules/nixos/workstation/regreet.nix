@@ -7,10 +7,10 @@
 
 {
   # ReGreet greeter, hosted by cage inside greetd.
-  # programs.regreet automatically enables greetd and sets the
+  # services.displayManager.regreet automatically enables greetd and sets the
   # default session to `cage -s -- regreet` run as the `greeter` user.
   # Theming (GTK + wallpaper) is handled automatically by Stylix.
-  programs.regreet.enable = true;
+  services.displayManager.regreet.enable = true;
 
   # Boot-time console silencing and the Plymouth splash itself live in
   # ../boot/silent-boot.nix.
@@ -38,7 +38,7 @@
       exec ${config.systemd.package}/bin/systemd-cat -t greeter \
         ${pkgs.dbus}/bin/dbus-run-session \
         ${lib.getExe pkgs.cage} \
-        ${lib.escapeShellArgs config.programs.regreet.cageArgs} -- \
-        ${lib.getExe config.programs.regreet.package}
+        ${lib.escapeShellArgs config.services.displayManager.regreet.cageArgs} -- \
+        ${lib.getExe config.services.displayManager.regreet.package}
     '');
 }

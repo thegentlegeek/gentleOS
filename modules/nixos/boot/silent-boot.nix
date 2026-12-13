@@ -13,7 +13,6 @@
   # below.
 
   boot.consoleLogLevel = lib.mkDefault 0;
-  boot.initrd.verbose = lib.mkDefault false;
 
   boot.kernelParams = [
     "quiet"

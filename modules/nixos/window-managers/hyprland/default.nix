@@ -73,6 +73,10 @@ in
   gtk.iconCache.enable = true;
   services.gvfs.enable = true;      # virtual filesystem support for Thunar to manage mounts etc.
   security.pam.services.hyprlock = {};    # required for hyprlock to use PAM for authentication
+  # The theme picker's keep runs its system switch through /run/wrappers/bin/pkexec
+  # (the Quickshell shell answers the polkit prompt). NixOS 26.11 made that
+  # setuid wrapper opt-in; without it keep fails with "No such file or directory".
+  security.polkit.enablePkexecWrapper = true;
 
   # The terminal comes from Home Manager (kitty by default, or your own), so root
   # and sudo wouldn't otherwise know its $TERM (xterm-kitty, foot, xterm-ghostty...).

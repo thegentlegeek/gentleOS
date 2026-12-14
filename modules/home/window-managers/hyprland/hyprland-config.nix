@@ -58,6 +58,7 @@ let
   gentle = {
     monitors = lib.mapAttrs (_: map (m: { inherit (m) output mode position scale; })) config.gentleOS.monitors;
     inherit (config.gentleOS) monitorScale keyboardLayout keyboardVariant keyboardOptions binds;
+    terminalClasses = config.gentleOS.terminalIds;
     # In their own scope, so they don't live and die with the compositor's.
     autostart = map (command: "${exe pkgs.uwsm} app -- ${command}") config.gentleOS.autostart;
   };

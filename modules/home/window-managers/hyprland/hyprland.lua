@@ -383,10 +383,14 @@ hl.window_rule({ name = "opaque-freetube", match = { class = "^(FreeTube)$" }, o
 -- For judging colors, including while another window has focus.
 hl.window_rule({ name = "opaque-theme-picker", match = { class = "^(org.quickshell)$", initial_title = "^(Theme Picker)$" }, opacity = opaque })
 
--- kitty draws its own translucent background (stylix.opacity.terminal), the
--- way the bar does, so its text stays solid. Fading the whole window on top
+-- The terminal draws its own translucent background (stylix.opacity.terminal),
+-- the way the bar does, so its text stays solid. Fading the whole window on top
 -- would wash the text out, so it's only faded (and dimmed) when inactive.
-hl.window_rule({ name = "glass-kitty", match = { class = "^(kitty)$" }, opacity = "1.0 override 0.9 override" })
+-- terminalClasses: the terminals in xdg.terminal-exec.settings (terminal.nix).
+for _, class in ipairs(gentle.terminalClasses) do
+    local pattern = "^(" .. (class:gsub("%.", "\\.")) .. ")$"
+    hl.window_rule({ name = "glass-" .. class, match = { class = pattern }, opacity = "1.0 override 0.9 override" })
+end
 
 
 ---------------------

@@ -9,6 +9,8 @@
   homeConfig ? self.homeConfigurations.demo,
   machineModule ? { },
   extraScript ? "",
+  # Window class of the terminal xdg-terminal-exec opens.
+  terminalClass ? "kitty",
 }:
 
 let
@@ -90,9 +92,19 @@ pkgs.testers.runNixOSTest {
         machine.succeed(demo("WAYLAND_DISPLAY=wayland-1 quickshell ipc -c gentle call shell setRedact true"))
         machine.succeed(demo("WAYLAND_DISPLAY=wayland-1 quickshell ipc -c gentle call shell setRedact false"))
 
+    def terminals():
+        return hyprctl("-j clients") + " | jq '[.[] | select(.class == \"${terminalClass}\")] | length'"
+
     with subtest("the terminal bind works"):
         machine.send_key("meta_l-c")
-        machine.wait_until_succeeds(hyprctl("clients") + " | grep -q 'class: kitty'", timeout=60)
+        machine.wait_until_succeeds(terminals() + " | grep -qx 1", timeout=60)
+
+    with subtest("the launcher's run mode opens the same terminal"):
+        machine.succeed(demo("WAYLAND_DISPLAY=wayland-1 quickshell ipc -c gentle call shell openLauncher run"))
+        time.sleep(2)
+        machine.send_chars("touch $HOME/ran-in-terminal; sleep 600\n")
+        machine.wait_until_succeeds("test -f /home/demo/ran-in-terminal", timeout=30)
+        machine.wait_until_succeeds(terminals() + " | grep -qx 2", timeout=30)
 
     with subtest("the theme picker opens as a floating window at its own size"):
         machine.send_key("meta_l-w")

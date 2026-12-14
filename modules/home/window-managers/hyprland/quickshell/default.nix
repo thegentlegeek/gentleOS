@@ -32,7 +32,8 @@ let
     fontSizeBar = builtins.ceil (1.5 * stylix.fonts.sizes.desktop);
     fontSizePopups = stylix.fonts.sizes.popups;
     # Background alpha of the bar and of popups/panels (blurred, hyprland.lua).
-    # The bar shares the terminal's, so kitty's glass matches it.
+    # The bar shares the terminal's (Stylix applies it to the terminal it themes),
+    # so the terminal's glass matches it.
     barAlpha = stylix.opacity.terminal;
     popupAlpha = 0.85;
     radius = 10;
@@ -155,7 +156,10 @@ let
     # Run mode reads its history and runs commands in it.
     fish = exe config.programs.fish.package;
     emojiData = "${emojiData}";
-    terminal = [ (exe pkgs.kitty) ];
+    # Terminal apps and run mode open in xdg.terminal-exec's terminal (terminal.nix).
+    terminal = [ (exe pkgs.xdg-terminal-exec) ];
+    # Its desktop IDs, so binds that go through it count as the terminal's.
+    inherit (config.gentleOS) terminalIds;
     browserPersonal = app browser;
     browserWork = app (if config.gentleOS.browser.work != null then config.gentleOS.browser.work else browser);
     inherit (config.gentleOS) searchUrl clock24Hour;

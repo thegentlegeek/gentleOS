@@ -146,7 +146,7 @@ Set these in your `home.nix`. Hardware that can be detected is, so the lid, CPU 
 |---|---|---|
 | `gentleOS.browser.personal`, `.work` | unset | Browser commands for `SUPER + B` and `SUPER + SHIFT + B`. Unset, there's no bind and web search uses `xdg-open` |
 | `gentleOS.apps.editor`, `.music` | unset | Commands for `SUPER + E` and `SUPER + M`. Unset, there's no bind |
-| `gentleOS.apps.terminal`, `.fileManager` | kitty with fish, kitty with yazi | Commands for `SUPER + C` and `SUPER + F`. The launcher still opens terminal apps in kitty |
+| `gentleOS.apps.terminal`, `.fileManager` | fish, then yazi, in your terminal | Commands for `SUPER + C` and `SUPER + F`. To change the terminal itself, see [Using a different terminal](#using-a-different-terminal) |
 | `gentleOS.binds` | none | Your own binds, such as `{ keys = "SUPER + G"; command = "gimp"; description = "Apps: GIMP"; }`. Spell `keys` as the cheat sheet does. A bind on the same keys replaces the old one |
 | `gentleOS.autostart` | none | Commands to run once at login, such as `[ "discord --start-minimized" ]` |
 | `gentleOS.clock24Hour` | `false` | 24-hour time in the bar |
@@ -229,6 +229,24 @@ wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
   hl.window_rule({ name = "float-vlc", match = { class = "^(vlc)$" }, float = true })
 '';
 ```
+
+### Using a different terminal
+
+gentleOS opens its terminal through [xdg-terminal-exec](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46), so `SUPER + C`, `SUPER + F`, the launcher's terminal apps and its run mode all follow one setting. To use foot instead of kitty, in `home.nix`:
+
+```nix
+programs.kitty.enable = false;
+programs.foot.enable = true;
+xdg.terminal-exec.settings.default = [ "foot.desktop" ];
+```
+
+The name in the list is the terminal's desktop file, as found in its package's `share/applications`. That name is also its window class, which gentleOS uses to keep its text solid while the background is see-through. Stylix themes most terminals, including the opacity, which the bar shares.
+
+What doesn't carry over:
+
+- **kitty's settings** in [`kitty.nix`](modules/home/cli/kitty.nix), such as the padding and the tab bar at the top. Set your terminal's own equivalents if you want them.
+- **Live theme previews.** kitty picks up a new theme while it's open. Other terminals do if they reload their config when it changes; otherwise new windows get the new theme.
+- **Thunar's "Open Terminal Here"**, which uses Xfce's own preferred-terminal setting rather than this one.
 
 ### Growing your config
 
@@ -344,6 +362,7 @@ Suggestions and contributions are welcome! Please open an issue or pull request.
 - Something the shell reads or several modules share is a `gentleOS.*` option.
 - Hyprland's look and feel stays in `hyprland.lua`, since `hl.config` can override it.
 - What the desktop needs to run stays plain.
+- gentleOS ships one app for each job, such as kitty for the terminal. The desktop reaches it through a standard (xdg-terminal-exec, xdg-open) or a `gentleOS.*` command, never a store path to that app, and the app's settings apply only while it's enabled. Someone who wants a different app sets it up in their own flake; gentleOS doesn't add options or modules for the alternatives.
 
 Add what you can change to `checks/customized.nix`, and run `checks/customized-vm.nix` if it should be seen to work on a desktop.
 

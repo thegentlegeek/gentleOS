@@ -26,10 +26,17 @@ so they survive the shell restarting.
 EOF
 }
 
+# A desktop notification, best effort: there's no notification server while the
+# shell restarts (an activation restarts it), and a failed notification must not
+# fail the command under errexit, or end a keep that worked with status 1.
+notify() {
+  notify-send -a gentleOS "$@" 2>/dev/null || true
+}
+
 # Also a notification: from a keybind or the picker, nobody sees stderr.
 die() {
   echo "gentle-theme: $*" >&2
-  notify-send -u critical -a gentleOS "Theme picker" "$*" 2>/dev/null || true
+  notify -u critical "Theme picker" "$*"
   exit 1
 }
 
@@ -95,8 +102,8 @@ fail() {
   status=$1 message=''
   error="$2${3:+: $(tail -n "$3" "$log")}"
   save
-  notify-send -u critical -a gentleOS "Theme: $2" "$(tail -n 5 "$log")"
   echo "gentle-theme: $2" >&2
+  notify -u critical "Theme: $2" "$(tail -n 5 "$log")"
   exit 1
 }
 
@@ -205,7 +212,7 @@ case $cmd in
     ahead=$(git -C "$flake" rev-list --count '@{u}..HEAD' 2>/dev/null || echo -1)
     original=null previous='' status=kept message=''
     save
-    notify-send -a gentleOS "Theme kept" "$(theme_name "$scheme" "$wallpaper") is committed and applied."
+    notify "Theme kept" "$(theme_name "$scheme" "$wallpaper") is committed and applied."
     ;;
 
   push)
@@ -215,7 +222,7 @@ case $cmd in
     (( behind == 0 )) || fail "$status" "origin has $behind new commit(s); pull and review them first"
     git -C "$flake" push --quiet 2> >(tee "$log" >&2) || fail "$status" "pushing failed" 5
     rm -f "$state"
-    notify-send -a gentleOS "Theme pushed" "$(git -C "$flake" log -1 --format=%s)"
+    notify "Theme pushed" "$(git -C "$flake" log -1 --format=%s)"
     ;;
 
   -h | --help | help) usage ;;

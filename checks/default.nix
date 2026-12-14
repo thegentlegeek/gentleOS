@@ -97,4 +97,21 @@ in
   customized-system = evaluateWith {
     imports = [ customized.style customized.system ];
   };
+
+  # The terminal follows xdg.terminal-exec: hyprland.lua's glass rule and the
+  # launcher's keybind hints get its window class, and kitty off means no kitty.
+  terminal =
+    let
+      expect = name: actual: expected:
+        lib.assertMsg (actual == expected) "${name}: expected ${builtins.toJSON expected}, got ${builtins.toJSON actual}";
+      lib = pkgs.lib;
+    in
+    assert expect "default terminalIds" hm.gentleOS.terminalIds [ "kitty" ];
+    assert expect "customized terminalIds" customizedHm.gentleOS.terminalIds [ "foot" ];
+    assert expect "customized kitty.conf" (customizedHm.xdg.configFile ? "kitty/kitty.conf") false;
+    assert expect "kitty off, nothing listed"
+      ((self.homeConfigurations.demo.extendModules {
+        modules = [ { programs.kitty.enable = false; } ];
+      }).config.gentleOS.terminalIds) [ ];
+    pkgs.writeText "terminal" "ok";
 }

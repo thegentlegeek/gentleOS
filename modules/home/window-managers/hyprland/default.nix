@@ -12,6 +12,7 @@
       ./hyprland-config.nix
       ./quickshell
       ./hypridle.nix
+      ./terminal.nix
     ];
 
   options.gentleOS = {
@@ -49,15 +50,19 @@
       };
       terminal = lib.mkOption {
         type = lib.types.str;
-        default = "${lib.getExe pkgs.kitty} fish";
-        defaultText = lib.literalExpression ''"''${lib.getExe pkgs.kitty} fish"'';
+        default = "${lib.getExe pkgs.xdg-terminal-exec} fish";
+        defaultText = lib.literalExpression ''"''${lib.getExe pkgs.xdg-terminal-exec} fish"'';
         example = "foot";
-        description = "Command for SUPER+C. The launcher still opens terminal apps in kitty.";
+        description = ''
+          Command for SUPER+C. By default, fish in your terminal. To change the
+          terminal everywhere, the launcher included, set `xdg.terminal-exec.settings`
+          instead.
+        '';
       };
       fileManager = lib.mkOption {
         type = lib.types.str;
-        default = "${lib.getExe pkgs.kitty} yazi";
-        defaultText = lib.literalExpression ''"''${lib.getExe pkgs.kitty} yazi"'';
+        default = "${lib.getExe pkgs.xdg-terminal-exec} yazi";
+        defaultText = lib.literalExpression ''"''${lib.getExe pkgs.xdg-terminal-exec} yazi"'';
         example = "thunar";
         description = "Command for SUPER+F.";
       };

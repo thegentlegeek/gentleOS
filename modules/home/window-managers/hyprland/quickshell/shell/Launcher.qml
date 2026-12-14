@@ -375,7 +375,7 @@ PanelWindow {
                             spacing: 2
 
                             Repeater {
-                                model: [["kitty", true], ["background", false]]
+                                model: [["terminal", true], ["background", false]]
 
                                 Rectangle {
                                     id: runOption

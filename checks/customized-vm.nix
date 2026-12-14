@@ -15,6 +15,7 @@ in
 import ./first-login.nix {
   inherit self pkgs homeConfig;
   name = "gentleos-customized";
+  terminalClass = "foot";
   machineModule = {
     imports = [ customized.style customized.system ];
   };
@@ -48,6 +49,10 @@ import ./first-login.nix {
         machine.wait_until_succeeds("test -f /home/demo/custom-terminal", timeout=30)
         machine.send_key("meta_l-f")
         machine.wait_until_succeeds("test -f /home/demo/custom-files", timeout=30)
+
+    with subtest("with kitty off, nothing opens kitty"):
+        machine.fail(hyprctl("clients") + " | grep -q 'class: kitty'")
+        machine.fail("test -e /home/demo/.config/kitty/kitty.conf")
 
     with subtest("autostart ran, in its own scope"):
         machine.succeed("test -f /home/demo/autostarted")

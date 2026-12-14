@@ -5,7 +5,7 @@ import Quickshell.Io
 import QtQuick
 import "fuzzy.js" as Fuzzy
 
-// Run mode: a command line, run in kitty (kept open if it fails) or in the
+// Run mode: a command line, run in the terminal (kept open if it fails) or in the
 // background. Suggestions come from fish history and the programs on PATH.
 Singleton {
     id: root
@@ -59,7 +59,7 @@ Singleton {
 
     function rows(query) {
         const q = query.trim();
-        const where = inTerminal ? "in kitty" : "in the background";
+        const where = inTerminal ? "in the terminal" : "in the background";
         const rows = [];
         if (q !== "")
             rows.push(item(q, { subtitle: `Run as typed ${where} · ~` }));

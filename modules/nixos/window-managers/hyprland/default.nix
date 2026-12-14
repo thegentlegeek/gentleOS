@@ -74,6 +74,10 @@ in
   services.gvfs.enable = true;      # virtual filesystem support for Thunar to manage mounts etc.
   security.pam.services.hyprlock = {};    # required for hyprlock to use PAM for authentication
 
+  # The terminal comes from Home Manager (kitty by default, or your own), so root
+  # and sudo wouldn't otherwise know its $TERM (xterm-kitty, foot, xterm-ghostty...).
+  environment.enableAllTerminfo = lib.mkDefault true;
+
   
   # A quiet variant of the uwsm Hyprland session that keeps startup
   # messages off the text VT (greetd runs .desktop Exec without a shell,
@@ -92,8 +96,7 @@ in
       };
     }))
 
-    # Apps
-    kitty         # terminal
+    # Apps (the terminal is Home Manager's: modules/home/cli/kitty.nix)
     kdePackages.ark
     gnome-boxes
     gnome-calculator

@@ -65,11 +65,21 @@ Singleton {
         return first.replace(/^["']|["']$/g, "").split("/").pop();
     }
 
+    // What a bind launches. A bind through xdg-terminal-exec ("…/xdg-terminal-exec
+    // yazi") launches both the command it runs and the terminal it runs it in.
+    function launches(exec) {
+        const name = program(exec).toLowerCase();
+        if (name !== "xdg-terminal-exec")
+            return [name];
+        return [program(exec.trim().split(/\s+/).slice(1).join(" ")).toLowerCase()]
+            .concat(Settings.terminalIds.map(id => id.toLowerCase()));
+    }
+
     // The first bind that launches this desktop entry, or null.
     function forApp(entry) {
         const names = [program((entry.command ?? [])[0]), entry.id.replace(/\.desktop$/, ""),
             entry.startupClass].filter(n => n).map(n => n.toLowerCase());
-        return binds.find(b => b.exec && names.includes(program(b.exec).toLowerCase())) ?? null;
+        return binds.find(b => b.exec && launches(b.exec).some(n => names.includes(n))) ?? null;
     }
 
     function byDesc(desc) {

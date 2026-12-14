@@ -36,7 +36,7 @@ Singleton {
         { prefix: "@", mode: "windows", label: "windows", title: "Windows", glyph: Icons.windows, placeholder: "Search open windows…", width: 880, split: true },
         { prefix: ".", mode: "emoji", label: "emoji", title: "Emoji", glyph: Icons.emoji, placeholder: "Search by name…", width: 760 },
         { prefix: ">", mode: "run", label: "run", title: "Run", glyph: Icons.terminal, placeholder: "Command to run…", width: 720,
-            hints: [[["↵"], "run"], [["Ctrl", "T"], "kitty / background"], [["⇥"], "complete"]] },
+            hints: [[["↵"], "run"], [["Ctrl", "T"], "terminal / background"], [["⇥"], "complete"]] },
         { prefix: "!", mode: "power", label: "power", title: "Power", glyph: Icons.power, placeholder: "Lock, suspend, reboot…", width: 720 }
     ]
     readonly property var currentMode: modes.find(m => m.mode === mode) ?? null

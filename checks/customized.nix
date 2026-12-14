@@ -39,12 +39,15 @@
       idleLockSeconds = 900;
       idleScreenOffSeconds = 1000;
       apps = {
-        terminal = ''${lib.getExe pkgs.kitty} sh -c "touch $HOME/custom-terminal; exec sleep 600"'';
-        fileManager = ''${lib.getExe pkgs.kitty} sh -c "touch $HOME/custom-files; exec sleep 600"'';
+        terminal = ''${lib.getExe pkgs.xdg-terminal-exec} sh -c "touch $HOME/custom-terminal; exec sleep 600"'';
+        fileManager = ''${lib.getExe pkgs.xdg-terminal-exec} sh -c "touch $HOME/custom-files; exec sleep 600"'';
       };
     };
 
-    programs.kitty.settings.tab_bar_edge = "bottom";
+    # A different terminal, as the README's "Using a different terminal" does it.
+    programs.kitty.enable = false;
+    programs.foot.enable = true;
+    xdg.terminal-exec.settings.default = [ "foot.desktop" ];
     programs.starship.settings.time.time_format = "%T";
     programs.gh.settings.git_protocol = "ssh";
 

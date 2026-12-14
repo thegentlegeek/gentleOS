@@ -61,7 +61,11 @@ pkgs.testers.runNixOSTest {
         machine.wait_until_succeeds("test -f /home/demo/.config/hypr/hyprland.lua", timeout=60)
 
     with subtest("Home Manager's first activation keeps Hyprland's generated config"):
-        machine.succeed(demo("${home}/activate"), timeout=300)
+        # Into a file, not the driver's pipe. Without a session bus, Home Manager's
+        # dconf step runs in dbus-run-session, whose bus-activated services (gvfsd,
+        # dconf-service) inherit stdout and can outlive it; the driver then waits
+        # forever for the pipe to close, even after activation has finished.
+        machine.succeed(demo("${home}/activate > /tmp/hm-activate.log 2>&1 < /dev/null || { cat /tmp/hm-activate.log; exit 1; }"), timeout=300)
         machine.succeed("test -L /home/demo/.config/hypr/hyprland.lua")
         machine.succeed("test -f /home/demo/.config/hypr/hyprland.lua.pre-gentleos")
 

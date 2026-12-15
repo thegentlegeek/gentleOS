@@ -230,7 +230,7 @@ wayland.windowManager.hyprland.extraConfig = lib.mkAfter ''
 '';
 ```
 
-**Blur behind GTK4 apps.** Hyprland blurs a GTK4 window only where the app asks it to, so gentleOS adds `backdrop-filter` to `~/.config/gtk-4.0/gtk.css` to ask. The blur's look is Hyprland's `decoration.blur` settings. Your own `stylix.targets.gtk.extraCss` still applies.
+**GTK4 apps as glass.** Like the terminal and the bar, GTK4 windows have a translucent, blurred background with solid text. The background's opacity is `stylix.opacity.applications` (0.8; set `1.0` in `style.nix` for solid windows), and the blur is Hyprland's `decoration.blur`. Hyprland blurs a GTK4 window only where the app asks, so gentleOS asks for it in `~/.config/gtk-4.0/gtk.css`. Your own `stylix.targets.gtk.extraCss` still applies.
 
 ### Using a different terminal
 

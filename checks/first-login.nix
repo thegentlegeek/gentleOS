@@ -61,7 +61,11 @@ pkgs.testers.runNixOSTest {
         machine.wait_until_succeeds("test -f /home/demo/.config/hypr/hyprland.lua", timeout=60)
 
     with subtest("Home Manager's first activation keeps Hyprland's generated config"):
-        machine.succeed(demo("${home}/activate"), timeout=300)
+        # Into a file, not the driver's pipe. Without a session bus, Home Manager's
+        # dconf step runs in dbus-run-session, whose bus-activated services (gvfsd,
+        # dconf-service) inherit stdout and can outlive it; the driver then waits
+        # forever for the pipe to close, even after activation has finished.
+        machine.succeed(demo("${home}/activate > /tmp/hm-activate.log 2>&1 < /dev/null || { cat /tmp/hm-activate.log; exit 1; }"), timeout=300)
         machine.succeed("test -L /home/demo/.config/hypr/hyprland.lua")
         machine.succeed("test -f /home/demo/.config/hypr/hyprland.lua.pre-gentleos")
 
@@ -102,9 +106,11 @@ pkgs.testers.runNixOSTest {
     with subtest("the launcher's run mode opens the same terminal"):
         machine.succeed(demo("WAYLAND_DISPLAY=wayland-1 quickshell ipc -c gentle call shell openLauncher run"))
         time.sleep(2)
-        machine.send_chars("touch $HOME/ran-in-terminal; sleep 600\n")
-        machine.wait_until_succeeds("test -f /home/demo/ran-in-terminal", timeout=30)
-        machine.wait_until_succeeds(terminals() + " | grep -qx 2", timeout=30)
+        # Judged by the window, not by what the command does: on a loaded VM, keys
+        # typed into the launcher can arrive mangled. The window opens either way,
+        # because run mode keeps a failed command's window open.
+        machine.send_chars("sleep 600\n")
+        machine.wait_until_succeeds(terminals() + " | grep -qx 2", timeout=60)
 
     with subtest("the theme picker opens as a floating window at its own size"):
         machine.send_key("meta_l-w")

@@ -13,6 +13,7 @@
       ./quickshell
       ./hypridle.nix
       ./terminal.nix
+      ./gtk-blur.nix
     ];
 
   options.gentleOS = {

@@ -114,4 +114,23 @@ in
         modules = [ { programs.kitty.enable = false; } ];
       }).config.gentleOS.terminalIds) [ ];
     pkgs.writeText "terminal" "ok";
+
+  # GTK4 windows are glass (gtk-blur.nix): they ask Hyprland for blur, and their
+  # backgrounds are translucent at stylix.opacity.applications. GTK4's CSS only,
+  # with Stylix's colors and your own extraCss kept; 1.0 makes them solid.
+  gtk-blur = pkgs.runCommand "gtk-blur" { } ''
+    has() { grep -q -- "$2" "$1" || { echo "$3: no '$2' in $1" >&2; exit 1; }; }
+    lacks() { ! grep -q -- "$2" "$1" || { echo "$3: unexpected '$2' in $1" >&2; exit 1; }; }
+    gtk4=${hm.xdg.configFile."gtk-4.0/gtk.css".source}
+    has "$gtk4" backdrop-filter "GTK4 CSS"
+    has "$gtk4" "@define-color accent_color" "GTK4 CSS"
+    has "$gtk4" "@define-color window_bg_color alpha(" "GTK4 CSS"
+    lacks "$gtk4" "@define-color popover_bg_color alpha(" "GTK4 CSS"
+    lacks ${hm.xdg.configFile."gtk-3.0/gtk.css".source} backdrop-filter "GTK3 CSS"
+    custom=${customizedHm.xdg.configFile."gtk-4.0/gtk.css".source}
+    has "$custom" "/\* customized \*/" "customized GTK4 CSS"
+    has "$custom" backdrop-filter "customized GTK4 CSS"
+    lacks "$custom" "alpha(" "customized GTK4 CSS (opacity.applications = 1.0)"
+    touch $out
+  '';
 }

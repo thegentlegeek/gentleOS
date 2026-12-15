@@ -116,6 +116,12 @@ pkgs.testers.runNixOSTest {
         machine.send_key("meta_l-w")
         machine.wait_until_succeeds(hyprctl("-j clients") + " | jq -e 'any(.[]; .title == \"Theme Picker\" and .floating and .size == [860, 600])'", timeout=60)
 
+    # Hyprland blurs a GTK4 window only where it asks (ext-background-effect), and
+    # GTK asks only because of gentleOS's CSS (gtk-blur.nix). Watched on the wire,
+    # since a screenshot can't tell blur from a plain dark background reliably.
+    with subtest("GTK4 windows ask Hyprland for blur"):
+        machine.succeed(demo("DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus WAYLAND_DISPLAY=wayland-1 WAYLAND_DEBUG=1 timeout 10 gnome-calculator > /tmp/gtk-blur.log 2>&1 < /dev/null; grep -q set_blur_region /tmp/gtk-blur.log || { grep -i background_effect /tmp/gtk-blur.log; exit 1; }"), timeout=60)
+
     ${extraScript}
 
     with subtest("the lock screen locks, and stays locked"):

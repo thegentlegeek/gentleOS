@@ -13,6 +13,7 @@
       };
       cursor.size = 32;
       opacity.terminal = 1.0;
+      opacity.applications = 1.0; # Solid GTK4 windows; they still ask for blur
     };
     gentleOS.theme.image = pkgs.runCommandLocal "wallpaper.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
       magick -size 1920x1080 gradient:navy-black $out
@@ -48,6 +49,8 @@
     programs.kitty.enable = false;
     programs.foot.enable = true;
     xdg.terminal-exec.settings.default = [ "foot.desktop" ];
+    # Your own GTK CSS reaches GTK4 alongside gentleOS's blur rule (gtk-blur.nix).
+    stylix.targets.gtk.extraCss = "/* customized */";
     programs.starship.settings.time.time_format = "%T";
     programs.gh.settings.git_protocol = "ssh";
 

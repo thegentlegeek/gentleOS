@@ -13,6 +13,7 @@
       };
       cursor.size = 32;
       opacity.terminal = 1.0;
+      opacity.applications = 1.0; # Solid GTK4 windows; they still ask for blur
     };
     gentleOS.theme.image = pkgs.runCommandLocal "wallpaper.png" { nativeBuildInputs = [ pkgs.imagemagick ]; } ''
       magick -size 1920x1080 gradient:navy-black $out

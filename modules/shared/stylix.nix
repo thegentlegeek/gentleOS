@@ -87,5 +87,7 @@ in
     # quickshell/default.nix): the background is translucent and blurred, but
     # text stays fully opaque.
     opacity.terminal = lib.mkDefault 0.8;
+    # GTK4 window backgrounds, the same glass (gtk-blur.nix); 1.0 makes them solid.
+    opacity.applications = lib.mkDefault 0.8;
   };
 }

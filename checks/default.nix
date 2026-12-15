@@ -114,4 +114,18 @@ in
         modules = [ { programs.kitty.enable = false; } ];
       }).config.gentleOS.terminalIds) [ ];
     pkgs.writeText "terminal" "ok";
+
+  # GTK4 asks Hyprland for blur (gtk-blur.nix): the rule is in GTK4's CSS only,
+  # with Stylix's colors and your own extraCss kept.
+  gtk-blur = pkgs.runCommand "gtk-blur" { } ''
+    check() { grep -q -- "$2" "$1" || { echo "$3: no '$2' in $1" >&2; exit 1; }; }
+    check ${hm.xdg.configFile."gtk-4.0/gtk.css".source} backdrop-filter "GTK4 CSS"
+    check ${hm.xdg.configFile."gtk-4.0/gtk.css".source} "@define-color accent_color" "GTK4 CSS"
+    check ${customizedHm.xdg.configFile."gtk-4.0/gtk.css".source} "/\* customized \*/" "customized GTK4 CSS"
+    check ${customizedHm.xdg.configFile."gtk-4.0/gtk.css".source} backdrop-filter "customized GTK4 CSS"
+    if grep -q backdrop-filter ${hm.xdg.configFile."gtk-3.0/gtk.css".source}; then
+      echo "GTK3 CSS has the GTK4-only rule" >&2; exit 1
+    fi
+    touch $out
+  '';
 }

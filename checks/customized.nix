@@ -48,6 +48,8 @@
     programs.kitty.enable = false;
     programs.foot.enable = true;
     xdg.terminal-exec.settings.default = [ "foot.desktop" ];
+    # Your own GTK CSS reaches GTK4 alongside gentleOS's blur rule (gtk-blur.nix).
+    stylix.targets.gtk.extraCss = "/* customized */";
     programs.starship.settings.time.time_format = "%T";
     programs.gh.settings.git_protocol = "ssh";
 
